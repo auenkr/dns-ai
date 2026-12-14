@@ -25,7 +25,9 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/dns-ai
-          tags: type=sha,format=long,prefix=
+          tags: |
+            type=raw,value=latest,priority=50
+            type=sha,format=long,prefix=
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
 
       - name: Sign in to Docker Hub
