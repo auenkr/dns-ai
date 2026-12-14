@@ -4,8 +4,8 @@ WORKDIR /app
 
 COPY go.mod go.sum ./
 
-# Download and cache dependencies (this step can be cached)
-RUN go mod tidy
+# Download dependencies using the checked-in module files.
+RUN go mod download
 
 COPY . .
 
