@@ -1,6 +1,6 @@
 # DNS Query
 
-### Goal: Create DNS Server with ai capability
+DNS AI answers DNS TXT queries through OpenRouter. The default model, `openrouter/free`, routes requests to available free models.
 
 ### Usage
 
@@ -8,7 +8,7 @@ DNS Query:
 
 `dig @dns.auenkr.com -p 9005 +short TXT "write query with periods"`
 
-Limit: 255 Characters
+Answers fit in one DNS TXT string of up to 255 bytes.
 
 Output:
 
@@ -18,7 +18,7 @@ Example:
 
 DNS Query:
 
-`dig @localhost -p 3000 +short TXT what.is.dns` // Any question
+`dig @localhost +short TXT what.is.dns` // Any question
 
 Output:
 
@@ -26,7 +26,7 @@ Output:
 
 DNS Query:
 
-`dig @localhost -p 3000 +short TXT what.is.100.times.30`
+`dig @localhost +short TXT what.is.100.times.30`
 
 Output:
 
@@ -48,16 +48,32 @@ Cons: It will be very slow.
 
 ## How to run locally
 
-> Using docker
+Copy the sample environment file to configure the DNS server.
 
-1. update env variable to `docker-compose.yaml` file
+```sh
+cp sample.env .env
+```
 
-2. `docker compose up`
+Set `OPENROUTER_API_KEY` in `.env` to a key from your OpenRouter account. `MODEL_NAME` defaults to `openrouter/free`, and the server listens on the standard DNS port, UDP `53`. [OpenRouter API keys](https://openrouter.ai/settings/keys)
 
-> Without docker
+### Docker Compose
 
-1. rename sample.env to .env
+```sh
+docker compose up --build
+```
 
-2. `go mod tidy` and `go install`
+### Docker Hub image
 
-3. `go run main.go`
+```sh
+docker run --rm --env-file .env -p 53:53/udp auenkr/dns-ai:latest
+```
+
+If you set a different `PORT`, adjust the `-p` mapping to match it.
+
+### Go
+
+```sh
+go run .
+```
+
+For a native run without privileges to bind port `53`, set `PORT=5353` in `.env` and pass `-p 5353` to `dig`.
