@@ -3,8 +3,8 @@ services:
     container_name: dns-ai
     build: ./
     ports:
-      - 3000:3000/udp
+      - "${PORT:-53}:${PORT:-53}/udp"
     environment:
-      - PORT=3000
-      - MODEL_NAME=gemini-flash-lite-latest
-      - GEMINI_API_KEY=YOUR_API_KEY
+      PORT: "${PORT:-53}"
+      MODEL_NAME: "${MODEL_NAME:-openrouter/free}"
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"

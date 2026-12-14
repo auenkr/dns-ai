@@ -15,14 +15,14 @@ func main() {
 		fmt.Println("env file not found, using os env variable")
 	}
 
-	PORT, ok := os.LookupEnv("PORT")
-	if !ok {
-		PORT = "3000"
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "53"
 	}
 
-	fmt.Println("starting dns server at", PORT)
+	fmt.Println("starting dns server at", port)
 	server := &dns.Server{
-		Addr:    ":" + PORT,
+		Addr:    ":" + port,
 		Net:     "udp",
 		Handler: &handler.DNSHandler{},
 	}
