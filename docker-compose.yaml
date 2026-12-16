@@ -2,6 +2,7 @@ services:
   dns-server:
     container_name: dns-ai
     build: ./
+    restart: unless-stopped
     ports:
       - "${PORT:-53}:${PORT:-53}/udp"
     environment:
